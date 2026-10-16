@@ -15,7 +15,9 @@ class ProductController extends Controller
             ->when($selectedCategory, function ($query, $category) {
                 $query->where('category', $category);
             })
-            ->get();
+            ->orderBy('id')
+            ->paginate(8)
+            ->withQueryString();
 
         $categories = Product::select('category')
             ->distinct()
