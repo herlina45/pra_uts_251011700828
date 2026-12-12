@@ -1,13 +1,13 @@
 <?php
 
 namespace App\Models;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    use HasFactory;
     protected $table = 'products';
+
     protected $fillable = [
         'product_code',
         'name',
@@ -18,6 +18,15 @@ class Product extends Model
         'size',
         'material',
         'image',
-        'is_featured'
+        'is_featured',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'integer',
+            'stock' => 'integer',
+            'is_featured' => 'boolean',
+        ];
+    }
 }

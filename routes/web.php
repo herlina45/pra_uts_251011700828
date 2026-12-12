@@ -5,6 +5,10 @@ use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminProductController;
+use App\Http\Controllers\AdminArticleController;
+use App\Http\Controllers\AdminGalleryController;
+use App\Http\Controllers\AdminCompanyProfileController;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/tentang-kami', [PageController::class, 'about'])->name('about');
@@ -19,21 +23,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-        // Placeholder menu pengelolaan (akan diimplementasikan pada tahap berikutnya)
-        Route::get('/products', function () {
-            return redirect()->route('admin.dashboard')->with('error', 'Menu Manajemen Produk akan diimplementasikan pada tahap berikutnya.');
-        })->name('products.index');
+        // CRUD Produk & Export PDF
+        Route::get('/products/export/pdf', [AdminProductController::class, 'exportPdf'])->name('products.export.pdf');
+        Route::resource('products', AdminProductController::class)->except(['show']);
 
-        Route::get('/articles', function () {
-            return redirect()->route('admin.dashboard')->with('error', 'Menu Manajemen Artikel akan diimplementasikan pada tahap berikutnya.');
-        })->name('articles.index');
+        // CRUD Artikel / Berita
+        Route::resource('articles', AdminArticleController::class)->except(['show']);
 
-        Route::get('/company-profile', function () {
-            return redirect()->route('admin.dashboard')->with('error', 'Menu Profil Perusahaan akan diimplementasikan pada tahap berikutnya.');
-        })->name('company-profile.index');
+        // CRUD Galeri
+        Route::resource('galleries', AdminGalleryController::class)->except(['show']);
 
-        Route::get('/galleries', function () {
-            return redirect()->route('admin.dashboard')->with('error', 'Menu Manajemen Galeri akan diimplementasikan pada tahap berikutnya.');
-        })->name('galleries.index');
+        // CRUD Profil Utama Perusahaan
+        Route::resource('company-profile', AdminCompanyProfileController::class)
+            ->parameters(['company-profile' => 'companyProfile'])
+            ->except(['show']);
     });
 });
