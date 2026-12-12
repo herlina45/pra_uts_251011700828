@@ -84,9 +84,9 @@
                         </form>
 
                         <div class="text-center mt-3">
-                            <a href="{{ url('/') }}" class="text-decoration-none small text-muted">
-                                &larr; Kembali ke Website Butik Ceria
-                            </a>
+                            <p class="text-decoration-none small text-muted">
+                                admin@butikceria.com/12345678
+                            </p>
                         </div>
                     </div>
                 </div>
